@@ -10,8 +10,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.example.gsb_visites.R;
 import com.example.gsb_visites.databinding.FragmentHomeVisiteurBinding;
 import com.example.gsb_visites.viewmodel.PraticienViewModel;
 import com.example.gsb_visites.viewmodel.VisiteurViewModel;
@@ -66,6 +68,10 @@ public class HomeVisiteurFragment extends Fragment {
 
         binding.btnCreerPraticien.setOnClickListener(v ->
             Toast.makeText(getContext(), "Création de praticien à implémenter", Toast.LENGTH_SHORT).show()
+        );
+
+        binding.btnPortefeuille.setOnClickListener(v ->
+            Navigation.findNavController(v).navigate(R.id.action_homeVisiteurFragment_to_portefeuilleFragment)
         );
     }
 

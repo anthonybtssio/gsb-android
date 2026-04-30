@@ -17,5 +17,14 @@
         android:id="@+id/homeVisiteurFragment"
         android:name="com.example.gsb_visites.ui.visiteur.HomeVisiteurFragment"
         android:label="fragment_home_visiteur"
-        tools:layout="@layout/fragment_home_visiteur" />
+        tools:layout="@layout/fragment_home_visiteur" >
+        <action
+            android:id="@+id/action_homeVisiteurFragment_to_portefeuilleFragment"
+            app:destination="@id/portefeuilleFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/portefeuilleFragment"
+        android:name="com.example.gsb_visites.ui.portefeuille.PortefeuilleFragment"
+        android:label="fragment_portefeuille"
+        tools:layout="@layout/fragment_portefeuille" />
 </navigation>
