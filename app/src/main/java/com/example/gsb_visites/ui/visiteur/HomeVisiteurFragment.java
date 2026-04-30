@@ -43,6 +43,11 @@ public class HomeVisiteurFragment extends Fragment {
         praticienViewModel = new ViewModelProvider(this).get(PraticienViewModel.class);
 
         adapter = new PraticienAdapter();
+        adapter.setOnClickListener(praticien ->
+            Navigation.findNavController(requireView()).navigate(
+                HomeVisiteurFragmentDirections.actionHomeVisiteurFragmentToPraticienDetailFragment(praticien)
+            )
+        );
         binding.recyclerViewPraticien.setLayoutManager(new LinearLayoutManager(getContext()));
         binding.recyclerViewPraticien.setAdapter(adapter);
 

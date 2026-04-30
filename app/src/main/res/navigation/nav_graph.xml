@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph.xml"
     app:startDestination="@id/loginFragment">
+
     <fragment
         android:id="@+id/loginFragment"
         android:name="com.example.gsb_visites.ui.visiteur.LoginFragment"
@@ -13,6 +14,7 @@
             android:id="@+id/action_loginFragment_to_homeVisiteurFragment"
             app:destination="@id/homeVisiteurFragment" />
     </fragment>
+
     <fragment
         android:id="@+id/homeVisiteurFragment"
         android:name="com.example.gsb_visites.ui.visiteur.HomeVisiteurFragment"
@@ -21,10 +23,29 @@
         <action
             android:id="@+id/action_homeVisiteurFragment_to_portefeuilleFragment"
             app:destination="@id/portefeuilleFragment" />
+        <action
+            android:id="@+id/action_homeVisiteurFragment_to_praticienDetailFragment"
+            app:destination="@id/praticienDetailFragment" />
     </fragment>
+
     <fragment
         android:id="@+id/portefeuilleFragment"
         android:name="com.example.gsb_visites.ui.portefeuille.PortefeuilleFragment"
         android:label="fragment_portefeuille"
-        tools:layout="@layout/fragment_portefeuille" />
+        tools:layout="@layout/fragment_portefeuille" >
+        <action
+            android:id="@+id/action_portefeuilleFragment_to_praticienDetailFragment"
+            app:destination="@id/praticienDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/praticienDetailFragment"
+        android:name="com.example.gsb_visites.ui.visiteur.PraticienDetailFragment"
+        android:label="Détail praticien"
+        tools:layout="@layout/fragment_praticien_detail" >
+        <argument
+            android:name="praticien"
+            app:argType="com.example.gsb_visites.data.model.Praticien" />
+    </fragment>
+
 </navigation>

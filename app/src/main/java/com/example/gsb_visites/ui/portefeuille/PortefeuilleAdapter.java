@@ -17,7 +17,16 @@ import java.util.List;
 
 public class PortefeuilleAdapter extends RecyclerView.Adapter<PortefeuilleAdapter.ViewHolder> {
 
+    public interface OnPraticienClickListener {
+        void onPraticienClick(Praticien praticien);
+    }
+
     private List<Portefeuille> items = new ArrayList<>();
+    private OnPraticienClickListener clickListener;
+
+    public void setOnClickListener(OnPraticienClickListener listener) {
+        this.clickListener = listener;
+    }
 
     public void setItems(List<Portefeuille> items) {
         this.items = items;
@@ -41,6 +50,10 @@ public class PortefeuilleAdapter extends RecyclerView.Adapter<PortefeuilleAdapte
         holder.tvNomPrenom.setText(p.getNom() + " " + p.getPrenom());
         holder.tvVille.setText(p.getCodePostal() + " " + p.getVille());
         holder.tvTel.setText(p.getTel());
+
+        holder.itemView.setOnClickListener(v -> {
+            if (clickListener != null) clickListener.onPraticienClick(p);
+        });
     }
 
     @Override

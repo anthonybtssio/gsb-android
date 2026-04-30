@@ -10,6 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.gsb_visites.data.model.Visiteur;
@@ -41,6 +42,11 @@ public class PortefeuilleFragment extends Fragment {
         VisiteurViewModel visiteurViewModel = new ViewModelProvider(requireActivity()).get(VisiteurViewModel.class);
 
         adapter = new PortefeuilleAdapter();
+        adapter.setOnClickListener(praticien ->
+            Navigation.findNavController(requireView()).navigate(
+                PortefeuilleFragmentDirections.actionPortefeuilleFragmentToPraticienDetailFragment(praticien)
+            )
+        );
         binding.recyclerViewPortefeuille.setLayoutManager(new LinearLayoutManager(getContext()));
         binding.recyclerViewPortefeuille.setAdapter(adapter);
 

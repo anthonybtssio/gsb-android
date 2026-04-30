@@ -16,7 +16,16 @@ import java.util.List;
 
 public class PraticienAdapter extends RecyclerView.Adapter<PraticienAdapter.ViewHolder> {
 
+    public interface OnPraticienClickListener {
+        void onPraticienClick(Praticien praticien);
+    }
+
     private List<Praticien> praticiens = new ArrayList<>();
+    private OnPraticienClickListener clickListener;
+
+    public void setOnClickListener(OnPraticienClickListener listener) {
+        this.clickListener = listener;
+    }
 
     public void setPraticiens(List<Praticien> list) {
         praticiens = list != null ? list : new ArrayList<>();
@@ -42,6 +51,10 @@ public class PraticienAdapter extends RecyclerView.Adapter<PraticienAdapter.View
         holder.tvVille.setText(adresse.trim());
 
         holder.tvTel.setText(p.getTel() != null ? p.getTel() : "");
+
+        holder.itemView.setOnClickListener(v -> {
+            if (clickListener != null) clickListener.onPraticienClick(p);
+        });
     }
 
     @Override
